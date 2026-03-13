@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para uma pessoa especial 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: #fff0f5; /* Lavanda Rosa */
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Fundo com bolinhas suaves */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ffb6c1 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 350px;
+            border: 3px solid #ffc0cb;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d02090;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            color: #ff69b4;
+            display: block;
+            margin-bottom: 20px;
+            animation: beat 1s infinite ease-in-out;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 17px;
+        }
+
+        .destaque {
+            color: #ff1493;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: 0.3s;
+            margin-top: 25px;
+            display: inline-block;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .mensagem-sucesso {
+            display: none;
+            margin-top: 20px;
+            color: #32CD32;
+            font-weight: bold;
+            font-size: 20px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <span class="heart-icon">💖</span>
+        <h1 id="title">Me desculpa?</h1>
+        
+        <p id="text">
+            Eu sei que as coisas ficaram chatas por causa do que o <span class="destaque">Elionay</span> aprontou, mas eu não queria que isso afetasse a gente.
+        </p>
+        <p>
+            Você é muito importante pra mim e eu queria te ver bem. <br>
+            <strong>Podemos esquecer isso?</strong>
+        </p>
+
+        <button class="btn" onclick="celebrar()" id="btnAcao">Sim, perdoo! ✨</button>
+        
+        <div class="mensagem-sucesso" id="msg">
+            Ufa! Sabia que você era incrível. 😍
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        function celebrar() {
+            // Explosão de confetes rosas
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Mudanças na tela
+            document.getElementById('title').innerText = "Obrigado! ❤️";
+            document.getElementById('text').innerHTML = "Você não faz ideia do quanto isso significa pra mim. Prometo que dias melhores virão!";
+            document.getElementById('btnAcao').style.display = "none";
+            document.getElementById('msg').style.display = "block";
+            
+            // Troca a cor do fundo para um brilho suave
+            document.body.style.transition = "background 2s";
+            document.body.style.background = "#e6fffa"; // Um verde clarinho de paz
+        }
+    </script>
+
+</body>
+</html>
